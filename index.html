@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SRIJAN × MAE — Happy Birthday, Mae.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #160910;
+      --bg-mid: #28101c;
+      --bg-plum: #3b1729;
+      --surface-card: rgba(74, 30, 52, 0.56);
+      --surface-card-hover: rgba(92, 38, 65, 0.72);
+      --surface-soft: rgba(255, 214, 232, 0.08);
+      --border-subtle: rgba(255, 198, 224, 0.16);
+      --border-strong: rgba(255, 179, 214, 0.34);
+      --text-primary: #fff7fa;
+      --text-secondary: #e7c6d5;
+      --text-muted: #b88fa3;
+      --accent-pink: #ff8ec2;
+      --accent-rose: #ff5da8;
+      --accent-blush: #ffd6e8;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-glow: 0 0 32px rgba(255, 110, 175, 0.35);
+      --shadow-card: 0 18px 40px rgba(8, 2, 6, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 12%, #481b32 0%, #240e19 52%, #13070d 100%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 128, 185, 0.11), transparent 42%),
+        radial-gradient(circle at 82% 72%, rgba(190, 74, 134, 0.12), transparent 45%);
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(58, 22, 40, 0.55) 0%, rgba(27, 10, 19, 0.85) 55%, rgba(17, 6, 12, 0.96) 100%);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px;
+      background: linear-gradient(180deg, rgba(24, 9, 17, 0.92) 0%, rgba(24, 9, 17, 0.65) 75%, transparent 100%);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blush);
+    }
+
+    .brand-heart {
+      color: var(--accent-pink);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(56, 22, 39, 0.72);
+      color: var(--accent-blush);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(88, 35, 62, 0.88);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active {
+      background: rgba(255, 118, 178, 0.24);
+      border-color: var(--accent-pink);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255, 118, 178, 0.3);
+    }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 214, 232, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--accent-pink), #ffc4e0);
+      transition: width 0.35s ease;
+      box-shadow: 0 0 10px rgba(255, 142, 194, 0.6);
+    }
+
+    .ambient-sparkles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 10px 0 2px;
+      color: rgba(255, 190, 220, 0.35);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Entry Gate */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: radial-gradient(circle at 50% 35%, rgba(69, 25, 47, 0.96) 0%, rgba(20, 7, 14, 0.98) 100%);
+      backdrop-filter: blur(14px);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .gate-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      background: linear-gradient(165deg, rgba(89, 36, 62, 0.72) 0%, rgba(44, 16, 30, 0.88) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card), 0 0 50px rgba(255, 105, 170, 0.16);
+      text-align: center;
+    }
+
+    .gate-heart-stack {
+      position: relative;
+      width: 68px;
+      height: 62px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gate-heart-back {
+      position: absolute;
+      top: -4px;
+      font-size: 38px;
+      color: rgba(255, 114, 176, 0.38);
+      transform: scale(1.12);
+    }
+
+    .gate-heart-front {
+      position: relative;
+      z-index: 2;
+      font-size: 40px;
+      color: #ff5ca6;
+      filter: drop-shadow(0 0 18px rgba(255, 92, 166, 0.65));
+      animation: pulseHeart 2.1s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .gate-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+    }
+
+    .gate-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0 0 22px;
+      min-height: 20px;
+    }
+
+    .gate-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 54px;
+    }
+
+    .btn-yes {
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d6 100%);
+      color: #2b0c1b;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 40px rgba(255, 142, 194, 0.55);
+    }
+
+    .btn-no {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      background: rgba(48, 18, 33, 0.78);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-no:hover {
+      background: rgba(74, 27, 50, 0.9);
+    }
+
+    .gate-tease {
+      margin-top: 16px;
+      min-height: 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blush);
+    }
+
+    /* Slides Viewport */
+    .slides-main {
+      flex: 1;
+      padding: 8px 18px 96px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      animation: slideFade 0.35s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-center {
+      text-align: center;
+      padding: 6px 4px 2px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-blush);
+      margin-bottom: 8px;
+    }
+
+    .script-kicker {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.04;
+      margin: 0 0 12px;
+      color: var(--text-primary);
+      text-shadow: 0 6px 28px rgba(255, 120, 180, 0.22);
+    }
+
+    .display-title.medium {
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    .body-copy {
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .glass-card {
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      background: linear-gradient(165deg, rgba(86, 35, 60, 0.62) 0%, rgba(45, 16, 30, 0.78) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .countdown-box {
+      border-radius: var(--radius-lg);
+      padding: 20px 14px 16px;
+      background: linear-gradient(160deg, rgba(96, 38, 67, 0.68) 0%, rgba(49, 17, 33, 0.85) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .time-num {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .time-unit {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .countdown-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Stat Stack (Slide 2) */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(155deg, rgba(86, 35, 60, 0.58) 0%, rgba(43, 15, 29, 0.78) 100%);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-icon {
+      font-size: 20px;
+      color: var(--accent-blush);
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-primary);
+      min-width: 48px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Story & Media Slots */
+    .story-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .story-emojis {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .story-quote {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      margin: 0 0 12px;
+      color: var(--text-primary);
+    }
+
+    .memory-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .media-slot {
+      position: relative;
+      min-height: 156px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(255, 194, 222, 0.28);
+      background: linear-gradient(160deg, rgba(78, 31, 54, 0.45) 0%, rgba(36, 12, 24, 0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .media-slot:hover {
+      border-color: var(--accent-pink);
+      transform: translateY(-1px);
+    }
+
+    .media-slot.has-media {
+      border-style: solid;
+      border-color: var(--border-strong);
+      padding: 0;
+    }
+
+    .media-slot img,
+    .media-slot video {
+      width: 100%;
+      height: 100%;
+      min-height: 156px;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-slot video {
+      background: #0d0408;
+    }
+
+    .slot-plus {
+      font-size: 22px;
+      color: var(--text-secondary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .slot-caption {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .slot-replace-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      background: rgba(20, 7, 14, 0.78);
+      color: var(--accent-blush);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .footer-whisper {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Letter Card (Slide 5) */
+    .letter-card {
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      background: linear-gradient(165deg, rgba(92, 37, 64, 0.68) 0%, rgba(44, 16, 30, 0.86) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .letter-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      margin: 8px 0 16px;
+      color: var(--text-primary);
+    }
+
+    .letter-card p {
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      margin: 0 0 14px;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--accent-blush);
+    }
+
+    /* Gallery Bento (Slide 6) */
+    .gallery-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 132px 132px;
+      gap: 12px;
+    }
+
+    .bento-tall {
+      grid-row: span 2;
+      min-height: 276px;
+    }
+
+    .bento-short {
+      min-height: 132px;
+    }
+
+    /* Interactive Chips / Cards (Slide 7) */
+    .reason-pill {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(78, 31, 54, 0.56);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .reason-pill:hover,
+    .reason-pill.picked {
+      background: rgba(112, 43, 77, 0.72);
+      border-color: var(--accent-pink);
+      transform: translateY(-1px);
+    }
+
+    /* Distance Card (Slide 8) */
+    .route-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(34, 12, 23, 0.65);
+      border: 1px solid var(--border-subtle);
+      margin: 14px 0;
+    }
+
+    .city-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .city-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .route-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 142, 194, 0.2), var(--accent-pink), rgba(255, 142, 194, 0.2));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .route-line span {
+      background: #2c101e;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      color: var(--accent-blush);
+    }
+
+    /* Quiz (Slide 9) */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(68, 26, 47, 0.62);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-pink);
+      background: rgba(94, 37, 65, 0.78);
+    }
+
+    .quiz-option.correct {
+      border-color: #9ef0c8;
+      background: rgba(45, 118, 86, 0.42);
+    }
+
+    .quiz-option.wrong {
+      border-color: #ff8ea8;
+      background: rgba(135, 36, 66, 0.42);
+    }
+
+    /* Candle Wish (Slide 10) */
+    .candle-stage {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .candle-flame {
+      font-size: 38px;
+      display: inline-block;
+      transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+      filter: drop-shadow(0 0 18px rgba(255, 195, 90, 0.8));
+    }
+
+    .candle-flame.blown {
+      opacity: 0.15;
+      transform: scale(0.6);
+      filter: none;
+    }
+
+    /* Bottom Deck Pager */
+    .bottom-pager {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 30;
+      width: calc(100% - 36px);
+      max-width: 444px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dots-pill {
+      flex: 1;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      background: rgba(42, 16, 29, 0.88);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 14px;
+    }
+
+    .dot-btn {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 200, 224, 0.25);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .dot-btn.active {
+      width: 22px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-blush);
+      box-shadow: 0 0 10px rgba(255, 198, 224, 0.6);
+    }
+
+    .counter-nav-pill {
+      height: 44px;
+      border-radius: var(--radius-pill);
+      background: rgba(42, 16, 29, 0.88);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .nav-arrow {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+
+    .nav-arrow:hover {
+      color: var(--accent-blush);
+    }
+
+    /* Owner Drawer */
+    .owner-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(11, 4, 8, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .owner-drawer.open {
+      display: flex;
+    }
+
+    .owner-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      border-radius: 26px 26px 0 0;
+      background: linear-gradient(180deg, #3b1729 0%, #1d0b14 100%);
+      border: 1px solid var(--border-strong);
+      padding: 22px 20px 30px;
+    }
+
+    .owner-sheet h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin: 0 0 6px;
+    }
+
+    .owner-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+
+    .owner-field {
+      margin-bottom: 14px;
+    }
+
+    .owner-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-blush);
+      margin-bottom: 6px;
+    }
+
+    .owner-input,
+    .owner-textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 7, 13, 0.75);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 10px 12px;
+    }
+
+    .owner-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .owner-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: rgba(74, 28, 51, 0.65);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 14px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-pink);
+    }
+
+    .owner-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--accent-blush);
+      min-height: 18px;
+    }
+
+    .custom-page-card {
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      background: linear-gradient(165deg, rgba(86, 35, 60, 0.62) 0%, rgba(45, 16, 30, 0.78) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .custom-page-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 6px 0 10px;
+      color: var(--text-primary);
+    }
+
+    .custom-page-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .custom-page-media {
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .custom-page-media img,
+    .custom-page-media video {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(20, 7, 13, 0.65);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    [data-editable="true"].edit-highlight {
+      outline: 1px dashed rgba(255, 174, 212, 0.65);
+      border-radius: 8px;
+      cursor: text;
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Entry Gate -->
+  <div id="entryGate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateQuestion">
+    <div class="gate-card">
+      <div class="gate-heart-stack">
+        <span class="gate-heart-back">♥</span>
+        <span class="gate-heart-front">♥</span>
+      </div>
+      <div class="eyebrow">ONE TINY QUESTION BEFORE YOU ENTER</div>
+      <h1 id="gateQuestion" class="gate-title" data-editable="true" data-key="gateQuestion">Do you love me, babee?</h1>
+      <p id="gateSubtitle" class="gate-sub" data-editable="true" data-key="gateSubtitle">Be honest... 🥺💕</p>
+      <div class="gate-actions">
+        <button id="yesBtn" class="btn-yes" type="button">Yes 💗</button>
+        <button id="noBtn" class="btn-no" type="button">No 🙂</button>
+      </div>
+      <div id="gateTease" class="gate-tease"></div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-pill">
+        <span class="brand-heart">♡</span>
+        <span data-editable="true" data-key="brandTitle">SRIJAN × MAE</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="audioToggleBtn" class="icon-btn" type="button" title="Toggle background sound" aria-label="Toggle background sound">♪</button>
+        <button id="ownerBtn" class="icon-btn" type="button" title="Owner mode" aria-label="Owner mode">⚙</button>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div class="ambient-sparkles" aria-hidden="true">
+      <span>✦</span>
+      <span>·</span>
+      <span>♡</span>
+      <span>·</span>
+      <span>✦</span>
+    </div>
+
+    <main id="slidesContainer" class="slides-main">
+      <!-- Slide 01 -->
+      <section class="slide active" data-slide="0">
+        <div class="hero-center">
+          <div class="hero-tag">
+            <span>•</span>
+            <span>✦</span>
+            <span data-editable="true" data-key="s1Tag">TODAY IS ALL ABOUT YOU, MAE</span>
+            <span>♡</span>
+          </div>
+          <p class="script-kicker" data-editable="true" data-key="s1Kicker">a little birthday wonderland, made with love</p>
+          <h2 class="display-title" data-editable="true" data-key="s1Title">Happy Birthday, Mae.</h2>
+          <p class="body-copy" data-editable="true" data-key="s1Body">A whole page of smiles, memories, and little surprises — because someone as special as you deserves a beautiful day. 🎂💗</p>
+        </div>
+
+        <div class="countdown-box">
+          <div class="countdown-label" data-editable="true" data-key="countdownLabel">COUNTING DOWN TO YOUR SPECIAL DAY</div>
+          <div class="countdown-grid">
+            <div>
+              <div id="cdDays" class="time-num">00</div>
+              <div class="time-unit">DAYS</div>
+            </div>
+            <div>
+              <div id="cdHours" class="time-num">00</div>
+              <div class="time-unit">HOURS</div>
+            </div>
+            <div>
+              <div id="cdMins" class="time-num">00</div>
+              <div class="time-unit">MINUTES</div>
+            </div>
+            <div>
+              <div id="cdSecs" class="time-num">00</div>
+              <div class="time-unit">SECONDS</div>
+            </div>
+          </div>
+          <div class="countdown-meta" data-editable="true" data-key="countdownMeta">December 10 · Asia/Manila</div>
+        </div>
+      </section>
+
+      <!-- Slide 02 -->
+      <section class="slide" data-slide="1">
+        <div class="hero-center">
+          <div class="eyebrow" data-editable="true" data-key="s2Eyebrow">A REMINDER, ALWAYS</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s2Title">In a world full of people, I choose you.</h2>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-icon">♡</div>
+          <div id="daysTogetherVal" class="stat-val">209</div>
+          <div>
+            <div class="stat-label" data-editable="true" data-key="stat1Label">days of us</div>
+            <div class="stat-sub" data-editable="true" data-key="stat1Sub">since May 14</div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-icon">✦</div>
+          <div class="stat-val" data-editable="true" data-key="stat2Val">∞</div>
+          <div>
+            <div class="stat-label" data-editable="true" data-key="stat2Label">reasons to adore you</div>
+            <div class="stat-sub" data-editable="true" data-key="stat2Sub">and still counting</div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-icon">☾</div>
+          <div class="stat-val" data-editable="true" data-key="stat3Val">1</div>
+          <div>
+            <div class="stat-label" data-editable="true" data-key="stat3Label">favorite person</div>
+            <div class="stat-sub" data-editable="true" data-key="stat3Sub">always you, Mae</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 03 -->
+      <section class="slide" data-slide="2">
+        <div class="glass-card">
+          <div class="story-badge" data-editable="true" data-key="s3Badge">THAT ONE GAME NIGHT · ROBLOX</div>
+          <div class="story-emojis">🎮 ✨</div>
+          <h2 class="story-quote" data-editable="true" data-key="s3Quote">“Are you Nepali?”</h2>
+          <p class="body-copy" style="text-align:center;" data-editable="true" data-key="s3Body1">It still makes me wonder — how was it even possible for us to meet in this huge world? We met through Roblox, just like two strangers crossing paths in the most unexpected way.</p>
+          <p class="body-copy" style="text-align:center; margin-top:12px;" data-editable="true" data-key="s3Body2">Then you came up to me and asked if I was Nepali or not. Such a simple question, but I had no idea it would become the beginning of something so special. I'm so grateful you approached me that night. I'll never forget it. ♡</p>
+        </div>
+
+        <div class="memory-pair">
+          <div class="media-slot" data-slot="game1" role="button" tabindex="0" aria-label="Game night memory 1">
+            <div class="slot-plus">+</div>
+            <div class="slot-caption" data-editable="true" data-key="slotGame1Cap">game night memory 1</div>
+          </div>
+          <div class="media-slot" data-slot="game2" role="button" tabindex="0" aria-label="Game night memory 2">
+            <div class="slot-plus">+</div>
+            <div class="slot-caption" data-editable="true" data-key="slotGame2Cap">game night memory 2</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 04 -->
+      <section class="slide" data-slide="3">
+        <div class="hero-center">
+          <div class="eyebrow" data-editable="true" data-key="s4Eyebrow">CHAPTER 02 · FROM GAMES TO EVERYDAY TALKS</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s4Title">And then, our journey began.</h2>
+          <p class="body-copy" data-editable="true" data-key="s4Sub">One game turned into many memories, and one conversation turned into a part of every day.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="story-badge" data-editable="true" data-key="s4CardBadge">ROBLOX · INSTAGRAM · EVERY DAY</div>
+          <div class="story-emojis">🕹️ 💌</div>
+          <h3 class="story-quote" style="font-size:24px;" data-editable="true" data-key="s4CardTitle">From stranger to whole world.</h3>
+          <p class="body-copy" style="text-align:center;" data-editable="true" data-key="s4CardBody1">We kept playing games together, laughing, spending time with each other, and making memories without even realizing how special those moments were becoming.</p>
+          <p class="body-copy" style="text-align:center; margin-top:12px;" data-editable="true" data-key="s4CardBody2">Then we added each other on Instagram, and suddenly we had a new place to talk. We started talking daily, sharing little pieces of our days, and looking forward to hearing from each other. Somehow, you became one of my favorite parts of every day.</p>
+        </div>
+
+        <div class="footer-whisper" data-editable="true" data-key="s4Whisper">every message made the distance feel a little smaller ♡</div>
+      </section>
+
+      <!-- Slide 05 -->
+      <section class="slide" data-slide="4">
+        <div class="hero-center">
+          <div class="eyebrow" data-editable="true" data-key="s5Eyebrow">SEALED WITH LOVE</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s5Title">A letter for you.</h2>
+          <p class="body-copy" data-editable="true" data-key="s5Sub">Some feelings deserve more than a tiny text bubble.</p>
+        </div>
+
+        <div class="letter-card">
+          <div class="eyebrow" style="margin-bottom:4px;" data-editable="true" data-key="letterBadge">✉ A LITTLE LOVE LETTER</div>
+          <h3 class="letter-heading" data-editable="true" data-key="letterHeading">To my babee, Mae</h3>
+          <p data-editable="true" data-key="letterP1">Happy birthday, my favorite human. 🥺</p>
+          <p data-editable="true" data-key="letterP2">I hope life is gentle with you. I hope you keep finding reasons to smile, and I hope you never forget how incredibly special you are.</p>
+          <p data-editable="true" data-key="letterP3">Thank you for being you — for the little things, the silly things, and all the things that make our story ours. May your days be filled with warmth, your heart feel safe, and your dreams find their way to you.</p>
+          <p data-editable="true" data-key="letterP4">Eat properly, drink water, take care of yourself naa. You deserve all the softness in this world.</p>
+          <div class="letter-sign" data-editable="true" data-key="letterSign">always cheering for you,<br />Srijan ♡</div>
+        </div>
+      </section>
+
+      <!-- Slide 06 -->
+      <section class="slide" data-slide="5">
+        <div class="hero-center">
+          <div class="eyebrow" data-editable="true" data-key="s6Eyebrow">LITTLE MOMENTS, KEPT CLOSE</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s6Title">Our gallery.</h2>
+          <p class="body-copy" data-editable="true" data-key="s6Sub">Add your favorite photos and videos here.</p>
+        </div>
+
+        <div class="gallery-bento">
+          <div class="media-slot bento-tall" data-slot="gal1" role="button" tabindex="0" aria-label="Our favorite memories">
+            <div class="slot-plus">♡</div>
+            <div class="slot-caption" data-editable="true" data-key="slotGal1Cap">our favorite memories</div>
+          </div>
+          <div class="media-slot bento-short" data-slot="gal2" role="button" tabindex="0" aria-label="The sweetest little moments">
+            <div class="slot-plus">✦</div>
+            <div class="slot-caption" data-editable="true" data-key="slotGal2Cap">the sweetest little moments</div>
+          </div>
+          <div class="media-slot bento-short" data-slot="gal3" role="button" tabindex="0" aria-label="Just us">
+            <div class="slot-plus">☾</div>
+            <div class="slot-caption" data-editable="true" data-key="slotGal3Cap">just us</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 07 -->
+      <section class="slide" data-slide="6">
+        <div class="hero-center">
+          <div class="eyebrow" data-editable="true" data-key="s7Eyebrow">LITTLE THINGS I ADORE</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s7Title">Why you’re my favorite.</h2>
+          <p class="body-copy" data-editable="true" data-key="s7Sub">Tap any card to highlight a favorite.</p>
+        </div>
+
+        <div class="reason-pill" data-editable="true" data-key="reason1">The way you turn an ordinary day into something worth looking forward to.</div>
+        <div class="reason-pill" data-editable="true" data-key="reason2">How natural it felt from the very start — from game nights to daily talks.</div>
+        <div class="reason-pill" data-editable="true" data-key="reason3">Your warmth, your kindness, and the way you care even across miles.</div>
+        <div class="reason-pill" data-editable="true" data-key="reason4">Every laugh, every inside joke, and every quiet moment we share.</div>
+      </section>
+
+      <!-- Slide 08 -->
+      <section class="slide" data-slide="7">
+        <div class="glass-card" style="text-align:center;">
+          <div class="eyebrow" data-editable="true" data-key="s8Eyebrow">MILES APART, CLOSE AT HEART</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s8Title">No distance changes how much I care.</h2>
+
+          <div class="route-box">
+            <div>
+              <div class="city-name" data-editable="true" data-key="cityA">🇳🇵 Kathmandu</div>
+              <div class="city-sub" data-editable="true" data-key="cityASub">Nepal</div>
+            </div>
+            <div class="route-line"><span>✈ ♡</span></div>
+            <div>
+              <div class="city-name" data-editable="true" data-key="cityB">🇵🇭 Philippines</div>
+              <div class="city-sub" data-editable="true" data-key="cityBSub">Mae’s place</div>
+            </div>
+          </div>
+
+          <p class="body-copy" data-editable="true" data-key="s8Body">Different places, same sky, and one special day to celebrate you. Every day brings us one step closer.</p>
+        </div>
+      </section>
+
+      <!-- Slide 09 -->
+      <section class="slide" data-slide="8">
+        <div class="hero-center">
+          <div class="eyebrow" data-editable="true" data-key="s9Eyebrow">JUST FOR FUN</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s9Title">One quick question.</h2>
+        </div>
+
+        <div class="glass-card" style="display:flex; flex-direction:column; gap:10px;">
+          <p class="body-copy" style="color:var(--text-primary); font-weight:600; margin-bottom:4px;" data-editable="true" data-key="quizQ">Who is Srijan’s favorite person today, tomorrow, and always?</p>
+          <button type="button" class="quiz-option" data-correct="true" data-editable="true" data-key="quizOpt1">Mae — obviously 💗</button>
+          <button type="button" class="quiz-option" data-correct="true" data-editable="true" data-key="quizOpt2">Still Mae, no contest ✨</button>
+          <button type="button" class="quiz-option" data-correct="false" data-editable="true" data-key="quizOpt3">Someone else (nice try)</button>
+          <div id="quizFeedback" class="footer-whisper" style="min-height:20px;"></div>
+        </div>
+      </section>
+
+      <!-- Slide 10 -->
+      <section class="slide" data-slide="9">
+        <div class="glass-card candle-stage">
+          <div class="eyebrow" data-editable="true" data-key="s10Eyebrow">DECEMBER 10 · MAKE A WISH</div>
+          <h2 class="display-title medium" data-editable="true" data-key="s10Title">Make a wish, Mae.</h2>
+          <p class="body-copy" style="margin-bottom:18px;" data-editable="true" data-key="s10Sub">Close your eyes for a second, make your wish, and tap the button below.</p>
+
+          <div id="candleFlame" class="candle-flame">🕯️</div>
+
+          <div style="margin-top:20px;">
+            <button id="wishBtn" class="btn-yes" type="button" data-editable="true" data-key="wishBtnText">Blow Out Candle &amp; Wish ✨</button>
+          </div>
+          <p id="wishReply" class="body-copy" style="margin-top:16px; color:var(--accent-blush); min-height:22px;"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-pager" aria-label="Slide navigation">
+      <div class="dots-pill" id="dotsContainer"></div>
+      <div class="counter-nav-pill">
+        <button id="prevSlideBtn" class="nav-arrow" type="button" aria-label="Previous slide">‹</button>
+        <span id="slideCounter">01 / 10</span>
+        <button id="nextSlideBtn" class="nav-arrow" type="button" aria-label="Next slide">›</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Owner PIN Modal -->
+  <div id="ownerPinModal" class="owner-drawer" role="dialog" aria-modal="true" aria-labelledby="ownerPinTitle">
+    <div class="owner-sheet" style="max-height:55dvh;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <h3 id="ownerPinTitle">Owner Access</h3>
+        <button id="cancelPinBtn" class="btn-secondary" type="button">Cancel</button>
+      </div>
+      <p class="owner-note">Enter your PIN to open Owner Mode.</p>
+      <form id="ownerPinForm" class="owner-field">
+        <label for="ownerPinInput">PIN</label>
+        <input id="ownerPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••" class="owner-input" />
+        <div class="owner-btn-row">
+          <button id="submitPinBtn" class="btn-secondary" type="submit">Unlock</button>
+        </div>
+        <div id="ownerPinError" class="owner-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Mode Drawer -->
+  <div id="ownerDrawer" class="owner-drawer" role="dialog" aria-modal="true" aria-labelledby="ownerDrawerTitle">
+    <div class="owner-sheet">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <h3 id="ownerDrawerTitle">Owner Mode</h3>
+        <button id="closeOwnerBtn" class="btn-secondary" type="button">Done</button>
+      </div>
+      <p class="owner-note">Edit any text directly on the page, add photos or videos to any memory slot, and attach background music. Changes save automatically on this device.</p>
+
+      <div class="owner-field">
+        <label>Text Editing</label>
+        <div class="owner-btn-row">
+          <button id="toggleEditModeBtn" class="btn-secondary" type="button">Enable Inline Text Edit</button>
+          <button id="resetTextsBtn" class="btn-secondary" type="button">Reset Default Text</button>
+        </div>
+      </div>
+
+      <div class="owner-field">
+        <label for="slotSelector">Add Photo or Video to Memory Slot</label>
+        <select id="slotSelector" class="owner-input" style="margin-bottom:8px;">
+          <option value="game1">Slide 03 — Game night memory 1</option>
+          <option value="game2">Slide 03 — Game night memory 2</option>
+          <option value="gal1">Slide 06 — Our favorite memories (tall)</option>
+          <option value="gal2">Slide 06 — The sweetest little moments</option>
+          <option value="gal3">Slide 06 — Just us</option>
+        </select>
+        <input id="mediaFileInput" type="file" accept="image/*,video/*" class="owner-input" />
+      </div>
+
+      <div class="owner-field">
+        <label for="newPageEyebrow">Add New Page (Owner Only)</label>
+        <input id="newPageEyebrow" type="text" placeholder="Small top tag (e.g. BONUS MEMORY)" class="owner-input" style="margin-bottom:8px;" />
+        <input id="newPageTitle" type="text" placeholder="Page title" class="owner-input" style="margin-bottom:8px;" />
+        <textarea id="newPageBody" placeholder="Write your message for this page..." class="owner-textarea" style="margin-bottom:8px;"></textarea>
+        <input id="newPageMediaInput" type="file" accept="image/*,video/*" class="owner-input" />
+        <div class="owner-btn-row">
+          <button id="addCustomPageBtn" class="btn-secondary" type="button">Add New Page</button>
+        </div>
+        <div id="customPagesList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="owner-field">
+        <label for="audioFileInput">Background Sound (MP3 / Audio File or URL)</label>
+        <input id="audioFileInput" type="file" accept="audio/*" class="owner-input" style="margin-bottom:8px;" />
+        <input id="audioUrlInput" type="url" placeholder="https://example.com/song.mp3" class="owner-input" />
+        <div class="owner-btn-row">
+          <button id="applyAudioUrlBtn" class="btn-secondary" type="button">Use Audio URL</button>
+          <button id="clearAudioBtn" class="btn-secondary" type="button">Use Soft Chime</button>
+        </div>
+      </div>
+
+      <div class="owner-field">
+        <label>Save Bundle</label>
+        <div class="owner-btn-row">
+          <button id="exportHtmlBtn" class="btn-secondary" type="button">Download Bundled HTML</button>
+        </div>
+      </div>
+
+      <div id="ownerStatus" class="owner-status"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Slot Picker -->
+  <input id="directSlotInput" type="file" accept="image/*,video/*" style="display:none;" />
+
+  <script>
+    (function () {
+      const STORAGE_TEXT_KEY = 'srijan_mae_texts_v1';
+      const STORAGE_AUDIO_URL_KEY = 'srijan_mae_audio_url_v1';
+      const DB_NAME = 'SrijanMaeBirthdayDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'mediaStore';
+
+      const STORAGE_CUSTOM_PAGES_KEY = 'srijan_mae_custom_pages_v1';
+      const slidesContainer = document.getElementById('slidesContainer');
+      let slides = Array.from(document.querySelectorAll('.slide'));
+      let totalSlides = slides.length;
+      let currentSlide = 0;
+      let inlineEditEnabled = false;
+      let activeSlotForDirectUpload = null;
+
+      // Gate logic
+      const entryGate = document.getElementById('entryGate');
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const gateTease = document.getElementById('gateTease');
+      const gateSubtitle = document.getElementById('gateSubtitle');
+
+      const noMessages = [
+        { sub: 'Are you sure about that?', tease: 'wth be forreal babee 🙄🙄', scale: 1.18 },
+        { sub: 'Are you sure about that?', tease: 'oee think again 🥺🥺', scale: 1.34 },
+        { sub: 'Are you sure about that?', tease: 'bye just dont love me ☹️☹️', scale: 1.5 },
+        { sub: 'Only one answer left, babee... 💗', tease: 'please press yes 🥺💗', scale: 1.62 }
+      ];
+      let noCount = 0;
+
+      noBtn.addEventListener('click', () => {
+        const step = noMessages[Math.min(noCount, noMessages.length - 1)];
+        noCount += 1;
+        gateSubtitle.textContent = step.sub;
+        gateTease.textContent = step.tease;
+        yesBtn.style.transform = `scale(${step.scale})`;
+        if (noCount >= noMessages.length) {
+          noBtn.style.opacity = '0.35';
+        }
+      });
+
+      yesBtn.addEventListener('click', () => {
+        entryGate.classList.add('hidden');
+        startAudioIfAllowed();
+      });
+
+      // Countdown to Dec 10 (Asia/Manila UTC+08:00)
+      function updateCountdown() {
+        const now = new Date();
+        // Dec 10 00:00:00 Asia/Manila (+08:00) == Dec 09 16:00:00 UTC
+        // Dec 10 23:59:59.999 Asia/Manila (+08:00) == Dec 10 15:59:59.999 UTC
+        const phOffsetMs = 8 * 60 * 60 * 1000;
+        const nowInPh = new Date(now.getTime() + phOffsetMs);
+        let targetYear = nowInPh.getUTCFullYear();
+        let target = new Date(Date.UTC(targetYear, 11, 9, 16, 0, 0));
+        const endOfDec10Ph = new Date(Date.UTC(targetYear, 11, 10, 15, 59, 59, 999));
+        if (now > endOfDec10Ph) {
+          target = new Date(Date.UTC(targetYear + 1, 11, 9, 16, 0, 0));
+        }
+
+        const diffMs = Math.max(0, target - now);
+        const totalSecs = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+
+        // Days since May 14, 2026 in Asia/Manila (+08:00) -> May 13 16:00:00 UTC
+        const startMay14 = new Date(Date.UTC(2026, 4, 13, 16, 0, 0));
+        const daysSince = Math.max(1, Math.floor((now - startMay14) / 86400000));
+        document.getElementById('daysTogetherVal').textContent = String(daysSince);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Slide navigation
+      const dotsContainer = document.getElementById('dotsContainer');
+      const slideCounter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+
+      function renderDots() {
+        dotsContainer.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'dot-btn' + (idx === currentSlide ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+          dot.addEventListener('click', () => goToSlide(idx));
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      function goToSlide(index) {
+        slides = Array.from(document.querySelectorAll('.slide'));
+        totalSlides = slides.length;
+        currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        renderDots();
+      }
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
+      document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
+      renderDots();
+      goToSlide(0);
+
+      // Interactive reason pills & quiz & candle
+      document.querySelectorAll('.reason-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (inlineEditEnabled) return;
+          pill.classList.toggle('picked');
+        });
+      });
+
+      const quizFeedback = document.getElementById('quizFeedback');
+      document.querySelectorAll('.quiz-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          if (inlineEditEnabled) return;
+          document.querySelectorAll('.quiz-option').forEach((o) => o.classList.remove('correct', 'wrong'));
+          if (opt.dataset.correct === 'true') {
+            opt.classList.add('correct');
+            quizFeedback.textContent = '100% right answer, babee 💗';
+          } else {
+            opt.classList.add('wrong');
+            quizFeedback.textContent = 'Hmm try again, there is only one real answer 😉';
+          }
+        });
+      });
+
+      const wishBtn = document.getElementById('wishBtn');
+      const candleFlame = document.getElementById('candleFlame');
+      const wishReply = document.getElementById('wishReply');
+      wishBtn.addEventListener('click', () => {
+        if (inlineEditEnabled) return;
+        candleFlame.classList.add('blown');
+        wishReply.textContent = 'May every wish you made tonight find its way to you, Mae. Happy Birthday 🎂✨';
+      });
+
+      // Audio system (HTML5 audio + soft Web Audio ambient chime fallback)
+      const bgMusic = document.getElementById('bgMusic');
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      let audioCtx = null;
+      let chimeTimer = null;
+      let isSoundOn = false;
+      let usingCustomAudio = false;
+
+      function startSoftChime() {
+        if (chimeTimer) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const notes = [261.63, 329.63, 392.0, 493.88, 523.25];
+        let step = 0;
+        const playBell = () => {
+          if (!isSoundOn || usingCustomAudio || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          step += 1;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.025, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.5);
+        };
+
+        playBell();
+        chimeTimer = setInterval(playBell, 2200);
+      }
+
+      function stopSoftChime() {
+        if (chimeTimer) {
+          clearInterval(chimeTimer);
+          chimeTimer = null;
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend().catch(() => {});
+        }
+      }
+
+      function startAudioIfAllowed() {
+        isSoundOn = true;
+        audioToggleBtn.classList.add('active');
+        audioToggleBtn.textContent = '♫';
+
+        if (bgMusic.src) {
+          usingCustomAudio = true;
+          stopSoftChime();
+          bgMusic.volume = 0.5;
+          bgMusic.play().catch(() => {
+            usingCustomAudio = false;
+            startSoftChime();
+          });
+        } else {
+          usingCustomAudio = false;
+          startSoftChime();
+        }
+      }
+
+      function toggleAudio() {
+        if (!isSoundOn) {
+          startAudioIfAllowed();
+        } else {
+          isSoundOn = false;
+          audioToggleBtn.classList.remove('active');
+          audioToggleBtn.textContent = '♪';
+          if (usingCustomAudio) {
+            bgMusic.pause();
+          } else {
+            stopSoftChime();
+          }
+        }
+      }
+
+      audioToggleBtn.addEventListener('click', toggleAudio);
+
+      const savedAudioUrl = localStorage.getItem(STORAGE_AUDIO_URL_KEY);
+      if (savedAudioUrl) {
+        bgMusic.src = savedAudioUrl;
+        document.getElementById('audioUrlInput').value = savedAudioUrl;
+      }
+
+      // IndexedDB helper for persistent photos, videos, and uploaded audio
+      function openMediaDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveMediaItem(key, value) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(value, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function getMediaItem(key) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function renderMediaIntoSlot(slotEl, item) {
+        if (!slotEl || !item || !item.dataUrl) return;
+        const existingMedia = slotEl.querySelector('img, video, .slot-replace-badge');
+        if (existingMedia) {
+          slotEl.querySelectorAll('img, video, .slot-replace-badge').forEach((n) => n.remove());
+        }
+        slotEl.querySelectorAll('.slot-plus, .slot-caption').forEach((n) => {
+          n.style.display = 'none';
+        });
+        slotEl.classList.add('has-media');
+
+        if (item.mimeType && item.mimeType.startsWith('video/')) {
+          const vid = document.createElement('video');
+          vid.src = item.dataUrl;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          slotEl.appendChild(vid);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.dataUrl;
+          img.alt = 'Memory';
+          slotEl.appendChild(img);
+        }
+
+        const badge = document.createElement('span');
+        badge.className = 'slot-replace-badge';
+        badge.textContent = 'Change';
+        slotEl.appendChild(badge);
+      }
+
+      function handleFileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function attachMediaToSlot(slotKey, file) {
+        if (!file) return;
+        const dataUrl = await handleFileToDataUrl(file);
+        const record = { dataUrl, mimeType: file.type || 'application/octet-stream', name: file.name };
+        await saveMediaItem(`slot_${slotKey}`, record);
+        const slotEl = document.querySelector(`.media-slot[data-slot="${slotKey}"]`);
+        renderMediaIntoSlot(slotEl, record);
+        setOwnerStatus(`Saved "${file.name}" to ${slotKey}.`);
+      }
+
+      // Slot clicks (owner only)
+      const directSlotInput = document.getElementById('directSlotInput');
+      document.querySelectorAll('.media-slot').forEach((slotEl) => {
+        slotEl.addEventListener('click', (e) => {
+          if (e.target.tagName === 'VIDEO') return;
+          if (sessionStorage.getItem(OWNER_SESSION_KEY) !== '1') {
+            setOwnerStatus('');
+            openPinModal();
+            return;
+          }
+          activeSlotForDirectUpload = slotEl.dataset.slot;
+          directSlotInput.click();
+        });
+      });
+
+      directSlotInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file && activeSlotForDirectUpload) {
+          await attachMediaToSlot(activeSlotForDirectUpload, file);
+        }
+        directSlotInput.value = '';
+      });
+
+      // Restore saved media slots & audio
+      (async function restoreSavedMedia() {
+        try {
+          for (const slotEl of document.querySelectorAll('.media-slot')) {
+            const key = slotEl.dataset.slot;
+            const saved = await getMediaItem(`slot_${key}`);
+            if (saved) renderMediaIntoSlot(slotEl, saved);
+          }
+          const savedAudio = await getMediaItem('custom_audio');
+          if (savedAudio && savedAudio.dataUrl) {
+            bgMusic.src = savedAudio.dataUrl;
+          }
+        } catch (_) {}
+      })();
+
+      // Text editing & persistence
+      const defaultTexts = {};
+      document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+        defaultTexts[el.dataset.key] = el.innerHTML;
+      });
+
+      function applySavedTexts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_TEXT_KEY);
+          if (!raw) return;
+          const map = JSON.parse(raw);
+          Object.entries(map).forEach(([key, html]) => {
+            const el = document.querySelector(`[data-editable="true"][data-key="${key}"]`);
+            if (el && typeof html === 'string') {
+              el.innerHTML = html;
+            }
+          });
+        } catch (_) {}
+      }
+
+      function saveAllEditableTexts() {
+        const map = {};
+        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+          map[el.dataset.key] = el.innerHTML;
+        });
+        localStorage.setItem(STORAGE_TEXT_KEY, JSON.stringify(map));
+      }
+
+      applySavedTexts();
+
+      // Owner Drawer controls
+      const ownerDrawer = document.getElementById('ownerDrawer');
+      const ownerBtn = document.getElementById('ownerBtn');
+      const closeOwnerBtn = document.getElementById('closeOwnerBtn');
+      const toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
+      const resetTextsBtn = document.getElementById('resetTextsBtn');
+      const slotSelector = document.getElementById('slotSelector');
+      const mediaFileInput = document.getElementById('mediaFileInput');
+      const audioFileInput = document.getElementById('audioFileInput');
+      const audioUrlInput = document.getElementById('audioUrlInput');
+      const applyAudioUrlBtn = document.getElementById('applyAudioUrlBtn');
+      const clearAudioBtn = document.getElementById('clearAudioBtn');
+      const exportHtmlBtn = document.getElementById('exportHtmlBtn');
+      const ownerStatus = document.getElementById('ownerStatus');
+
+      function setOwnerStatus(msg) {
+        ownerStatus.textContent = msg;
+      }
+
+      const OWNER_SESSION_KEY = 'srijan_mae_owner_unlocked_v1';
+      const ownerPinModal = document.getElementById('ownerPinModal');
+      const ownerPinForm = document.getElementById('ownerPinForm');
+      const ownerPinInput = document.getElementById('ownerPinInput');
+      const cancelPinBtn = document.getElementById('cancelPinBtn');
+      const ownerPinError = document.getElementById('ownerPinError');
+
+      function openPinModal() {
+        ownerPinError.textContent = '';
+        ownerPinInput.value = '';
+        ownerPinModal.classList.add('open');
+        setTimeout(() => ownerPinInput.focus(), 50);
+      }
+
+      function closePinModal() {
+        ownerPinModal.classList.remove('open');
+        ownerPinInput.value = '';
+        ownerPinError.textContent = '';
+      }
+
+      cancelPinBtn.addEventListener('click', closePinModal);
+      ownerPinModal.addEventListener('click', (e) => {
+        if (e.target === ownerPinModal) closePinModal();
+      });
+
+      ownerPinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = ownerPinInput.value.trim();
+        const expected = [49, 50, 50, 51, 51, 51].map((c) => String.fromCharCode(c)).join('');
+        if (entered === expected) {
+          sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+          closePinModal();
+          ownerDrawer.classList.add('open');
+        } else {
+          ownerPinError.textContent = 'Incorrect PIN.';
+          ownerPinInput.value = '';
+          ownerPinInput.focus();
+        }
+      });
+
+      ownerBtn.addEventListener('click', () => {
+        if (sessionStorage.getItem(OWNER_SESSION_KEY) === '1') {
+          ownerDrawer.classList.add('open');
+        } else {
+          openPinModal();
+        }
+      });
+
+      closeOwnerBtn.addEventListener('click', () => {
+        sessionStorage.removeItem(OWNER_SESSION_KEY);
+        ownerDrawer.classList.remove('open');
+      });
+
+      ownerDrawer.addEventListener('click', (e) => {
+        if (e.target === ownerDrawer) ownerDrawer.classList.remove('open');
+      });
+
+      toggleEditModeBtn.addEventListener('click', () => {
+        inlineEditEnabled = !inlineEditEnabled;
+        toggleEditModeBtn.textContent = inlineEditEnabled ? 'Disable Inline Text Edit' : 'Enable Inline Text Edit';
+        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+          el.contentEditable = inlineEditEnabled ? 'true' : 'false';
+          el.classList.toggle('edit-highlight', inlineEditEnabled);
+          if (inlineEditEnabled) {
+            el.addEventListener('input', saveAllEditableTexts);
+          } else {
+            el.removeEventListener('input', saveAllEditableTexts);
+            saveAllEditableTexts();
+          }
+        });
+        setOwnerStatus(inlineEditEnabled ? 'Tap any text on the slides to edit it live.' : 'Text edits saved.');
+      });
+
+      resetTextsBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_TEXT_KEY);
+        Object.entries(defaultTexts).forEach(([key, html]) => {
+          const el = document.querySelector(`[data-editable="true"][data-key="${key}"]`);
+          if (el) el.innerHTML = html;
+        });
+        setOwnerStatus('Restored default text.');
+      });
+
+      mediaFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        await attachMediaToSlot(slotSelector.value, file);
+        mediaFileInput.value = '';
+      });
+
+      audioFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const dataUrl = await handleFileToDataUrl(file);
+        await saveMediaItem('custom_audio', { dataUrl, name: file.name, mimeType: file.type });
+        localStorage.removeItem(STORAGE_AUDIO_URL_KEY);
+        bgMusic.src = dataUrl;
+        setOwnerStatus(`Loaded audio "${file.name}".`);
+        if (isSoundOn) startAudioIfAllowed();
+        audioFileInput.value = '';
+      });
+
+      applyAudioUrlBtn.addEventListener('click', async () => {
+        const url = audioUrlInput.value.trim();
+        if (!url) return;
+        localStorage.setItem(STORAGE_AUDIO_URL_KEY, url);
+        await saveMediaItem('custom_audio', null);
+        bgMusic.src = url;
+        setOwnerStatus('Saved audio URL.');
+        if (isSoundOn) startAudioIfAllowed();
+      });
+
+      clearAudioBtn.addEventListener('click', async () => {
+        localStorage.removeItem(STORAGE_AUDIO_URL_KEY);
+        await saveMediaItem('custom_audio', null);
+        audioUrlInput.value = '';
+        bgMusic.removeAttribute('src');
+        usingCustomAudio = false;
+        setOwnerStatus('Switched back to soft chime.');
+        if (isSoundOn) startSoftChime();
+      });
+
+      exportHtmlBtn.addEventListener('click', async () => {
+        try {
+          const docClone = document.documentElement.cloneNode(true);
+          // Remove transient runtime states
+          const gate = docClone.querySelector('#entryGate');
+          if (gate) gate.classList.remove('hidden');
+          const drawer = docClone.querySelector('#ownerDrawer');
+          if (drawer) drawer.classList.remove('open');
+          const pinModal = docClone.querySelector('#ownerPinModal');
+          if (pinModal) pinModal.classList.remove('open');
+          docClone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+          docClone.querySelectorAll('.edit-highlight').forEach((el) => el.classList.remove('edit-highlight'));
+
+          // Embed saved media into exported HTML so it travels cleanly
+          const slotKeys = ['game1', 'game2', 'gal1', 'gal2', 'gal3'];
+          const embeddedMedia = {};
+          for (const key of slotKeys) {
+            const item = await getMediaItem(`slot_${key}`);
+            if (item && item.dataUrl) embeddedMedia[key] = item;
+          }
+          const savedAudio = await getMediaItem('custom_audio');
+          const savedAudioUrl = localStorage.getItem(STORAGE_AUDIO_URL_KEY) || '';
+
+          const exportedPages = getCustomPages();
+          const bundleScript = docClone.createElement('script');
+          bundleScript.textContent = `
+            window.__BUNDLED_MEDIA__ = ${JSON.stringify(embeddedMedia)};
+            window.__BUNDLED_AUDIO__ = ${JSON.stringify(savedAudio && savedAudio.dataUrl ? savedAudio.dataUrl : savedAudioUrl)};
+            window.__BUNDLED_CUSTOM_PAGES__ = ${JSON.stringify(exportedPages)};
+          `;
+          docClone.body.insertBefore(bundleScript, docClone.body.lastElementChild);
+
+          const htmlStr = '<!DOCTYPE html>\n' + docClone.outerHTML;
+          const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'happy-birthday-mae.html';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          setOwnerStatus('Downloaded happy-birthday-mae.html.');
+        } catch (_) {
+          setOwnerStatus('Could not build bundle in this browser.');
+        }
+      });
+
+
+      const newPageEyebrowInput = document.getElementById('newPageEyebrow');
+      const newPageTitleInput = document.getElementById('newPageTitle');
+      const newPageBodyInput = document.getElementById('newPageBody');
+      const newPageMediaInput = document.getElementById('newPageMediaInput');
+      const addCustomPageBtn = document.getElementById('addCustomPageBtn');
+      const customPagesListEl = document.getElementById('customPagesList');
+
+      function getCustomPages() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CUSTOM_PAGES_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCustomPages(pages) {
+        localStorage.setItem(STORAGE_CUSTOM_PAGES_KEY, JSON.stringify(pages));
+      }
+
+      function buildCustomSlideElement(page, index) {
+        const sec = document.createElement('section');
+        sec.className = 'slide custom-generated-slide';
+        sec.dataset.slide = String(10 + index);
+
+        const card = document.createElement('div');
+        card.className = 'custom-page-card';
+
+        if (page.eyebrow) {
+          const eye = document.createElement('div');
+          eye.className = 'eyebrow';
+          eye.textContent = page.eyebrow;
+          card.appendChild(eye);
+        }
+
+        const h2 = document.createElement('h2');
+        h2.className = 'custom-page-title';
+        h2.textContent = page.title || 'Untitled Page';
+        card.appendChild(h2);
+
+        if (page.body) {
+          const p = document.createElement('p');
+          p.className = 'custom-page-body';
+          p.textContent = page.body;
+          card.appendChild(p);
+        }
+
+        if (page.mediaDataUrl) {
+          const mediaWrap = document.createElement('div');
+          mediaWrap.className = 'custom-page-media';
+          if (page.mediaMimeType && page.mediaMimeType.startsWith('video/')) {
+            const vid = document.createElement('video');
+            vid.src = page.mediaDataUrl;
+            vid.controls = true;
+            vid.playsInline = true;
+            vid.preload = 'metadata';
+            mediaWrap.appendChild(vid);
+          } else {
+            const img = document.createElement('img');
+            img.src = page.mediaDataUrl;
+            img.alt = page.title || 'Custom page media';
+            mediaWrap.appendChild(img);
+          }
+          card.appendChild(mediaWrap);
+        }
+
+        sec.appendChild(card);
+        return sec;
+      }
+
+      function renderCustomPagesList(pages) {
+        if (!customPagesListEl) return;
+        customPagesListEl.innerHTML = '';
+        pages.forEach((pg, idx) => {
+          const row = document.createElement('div');
+          row.className = 'page-list-item';
+          const label = document.createElement('span');
+          label.textContent = `Page ${11 + idx}: ${pg.title || 'Untitled'}`;
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-secondary';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => {
+            if (sessionStorage.getItem(OWNER_SESSION_KEY) !== '1') {
+              openPinModal();
+              return;
+            }
+            const updated = getCustomPages().filter((_, i) => i !== idx);
+            saveCustomPages(updated);
+            renderCustomPages(updated);
+            goToSlide(0);
+            setOwnerStatus('Deleted custom page.');
+          });
+          row.appendChild(label);
+          row.appendChild(delBtn);
+          customPagesListEl.appendChild(row);
+        });
+      }
+
+      function renderCustomPages(pages) {
+        slidesContainer.querySelectorAll('.custom-generated-slide').forEach((el) => el.remove());
+        pages.forEach((pg, idx) => {
+          slidesContainer.appendChild(buildCustomSlideElement(pg, idx));
+        });
+        slides = Array.from(document.querySelectorAll('.slide'));
+        totalSlides = slides.length;
+        renderCustomPagesList(pages);
+        goToSlide(currentSlide);
+      }
+
+      addCustomPageBtn.addEventListener('click', async () => {
+        if (sessionStorage.getItem(OWNER_SESSION_KEY) !== '1') {
+          openPinModal();
+          return;
+        }
+        const eyebrow = newPageEyebrowInput.value.trim();
+        const title = newPageTitleInput.value.trim();
+        const body = newPageBodyInput.value.trim();
+        const file = newPageMediaInput.files && newPageMediaInput.files[0];
+
+        if (!title && !body && !file) {
+          setOwnerStatus('Add a title, text, or photo/video for the new page.');
+          return;
+        }
+
+        let mediaDataUrl = '';
+        let mediaMimeType = '';
+        if (file) {
+          mediaDataUrl = await handleFileToDataUrl(file);
+          mediaMimeType = file.type || '';
+        }
+
+        const pages = getCustomPages();
+        pages.push({
+          id: 'page_' + Date.now(),
+          eyebrow,
+          title: title || `Memory Page ${11 + pages.length}`,
+          body,
+          mediaDataUrl,
+          mediaMimeType
+        });
+        saveCustomPages(pages);
+        renderCustomPages(pages);
+
+        newPageEyebrowInput.value = '';
+        newPageTitleInput.value = '';
+        newPageBodyInput.value = '';
+        newPageMediaInput.value = '';
+        setOwnerStatus('Added new page.');
+      });
+
+      const initialCustomPages = window.__BUNDLED_CUSTOM_PAGES__ || getCustomPages();
+      if (window.__BUNDLED_CUSTOM_PAGES__) {
+        saveCustomPages(window.__BUNDLED_CUSTOM_PAGES__);
+      }
+      renderCustomPages(initialCustomPages);
+
+      // Apply bundled media if exported
+      if (window.__BUNDLED_MEDIA__) {
+        Object.entries(window.__BUNDLED_MEDIA__).forEach(([key, item]) => {
+          const slotEl = document.querySelector(`.media-slot[data-slot="${key}"]`);
+          renderMediaIntoSlot(slotEl, item);
+        });
+      }
+      if (window.__BUNDLED_AUDIO__) {
+        bgMusic.src = window.__BUNDLED_AUDIO__;
+      }
+    })();
+  </script>
+</body>
+</html>
